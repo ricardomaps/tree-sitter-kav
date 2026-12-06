@@ -293,13 +293,17 @@ module.exports = grammar({
     block: ($) =>
       seq('{', repeat($.val_binding), field('result', $._expression), '}'),
 
+    lambda_parameter: ($) =>
+      seq(field('name', $.identifier), optional(seq(':', field('type', $._type)))),
+
+    lambda_parameters: ($) => seq('(', commaSep($.lambda_parameter), ')'),
+
     anonymous_function: ($) => 
       seq(
         'fn',
         optional(field('sort_parameters', $.sort_parameters)),
-        field('parameters', $.parameters),
-        '->',
-        field('return_type', $._type),
+        field('parameters', $.lambda_parameters),
+        optional(seq('->', field('return_type', $._type))),
         field('body', $.block),
       ),
 
