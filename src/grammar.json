@@ -1059,6 +1059,10 @@
         {
           "type": "SYMBOL",
           "name": "anonymous_function"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "type_cast_expression"
         }
       ]
     },
@@ -1540,7 +1544,7 @@
     },
     "unary_expression": {
       "type": "PREC",
-      "value": 6,
+      "value": 7,
       "content": {
         "type": "SEQ",
         "members": [
@@ -1756,6 +1760,35 @@
           "value": ")"
         }
       ]
+    },
+    "type_cast_expression": {
+      "type": "PREC_LEFT",
+      "value": 6,
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "FIELD",
+            "name": "value",
+            "content": {
+              "type": "SYMBOL",
+              "name": "_expression"
+            }
+          },
+          {
+            "type": "STRING",
+            "value": "as"
+          },
+          {
+            "type": "FIELD",
+            "name": "type",
+            "content": {
+              "type": "SYMBOL",
+              "name": "_type"
+            }
+          }
+        ]
+      }
     },
     "block": {
       "type": "SEQ",

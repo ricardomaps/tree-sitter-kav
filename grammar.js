@@ -7,7 +7,8 @@ const PREC = {
   compare: 3,
   additive: 4,
   multiplicative: 5,
-  unary: 6,
+  cast: 6,
+  unary: 7,
 };
 
 /** @param {RuleOrLiteral} rule */
@@ -186,6 +187,7 @@ module.exports = grammar({
         $.case_expression,
         $._binary,
         $.anonymous_function,
+        $.type_cast_expression
       ),
 
     _binary: ($) => choice($.binary_expression, $._unary),
@@ -289,6 +291,12 @@ module.exports = grammar({
 
     tuple_expression: ($) =>
       seq('(', $._expression, ',', commaSep1($._expression), ')'),
+
+    type_cast_expression: $ => prec.left(PREC.cast, seq(
+      field('value', $._expression),
+      'as',
+      field('type', $._type),
+    )),
 
     block: ($) =>
       seq('{', repeat($.val_binding), field('result', $._expression), '}'),
