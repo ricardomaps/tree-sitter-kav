@@ -199,6 +199,7 @@ module.exports = grammar({
     _primary: ($) =>
       choice(
         $.number,
+        $.char,
         $.string,
         $.wildcard,
         $._name,
@@ -361,6 +362,10 @@ module.exports = grammar({
     wildcard: (_) => '_',
 
     number: (_) => /[0-9]+/,
+
+    char: ($) => seq("'", choice($.escape, token.immediate(/[^'\\\n]/)), "'"),
+
+    escape: (_) => token.immediate(seq('\\', /[nrt0'"\\]/)),
 
     string: (_) =>
       token(seq('"', repeat(choice(/[^"\\\n]/, /\\[^\n]/)), '"')),

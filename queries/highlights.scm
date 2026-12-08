@@ -11,7 +11,8 @@
 ; ---------------------------------------------------------------
 
 (number) @constant.numeric
-(string) @string
+[(string) (char)] @string
+(escape) @constant.character.escape
 (system_path) @string.special.path
 (wildcard) @variable.builtin
 
